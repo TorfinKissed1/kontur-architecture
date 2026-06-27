@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>КОНТУР — архитектурно-интерьерная студия</title>
+  <meta name="description" content="КОНТУР — архитектурно-интерьерная студия. Проектируем светом: жилые интерьеры, общественные пространства, архитектурное проектирование и авторский надзор." />
+
+  <!-- Favicon: orange square mark -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2318181a'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23ff5a1f'/%3E%3C/svg%3E" />
+
+  <!-- Fonts: Space Grotesk (head/labels) + Manrope (body), cyrillic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Manrope:wght@400;500;700&display=swap&subset=cyrillic,latin" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/settings.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/blocks/header.css" />
+  <link rel="stylesheet" href="css/blocks/hero.css" />
+  <link rel="stylesheet" href="css/blocks/projects.css" />
+  <link rel="stylesheet" href="css/blocks/manifesto.css" />
+  <link rel="stylesheet" href="css/blocks/services.css" />
+  <link rel="stylesheet" href="css/blocks/process.css" />
+  <link rel="stylesheet" href="css/blocks/interlude.css" />
+  <link rel="stylesheet" href="css/blocks/team.css" />
+  <link rel="stylesheet" href="css/blocks/contact.css" />
+  <link rel="stylesheet" href="css/blocks/footer.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" data-header>
+    <div class="container">
+      <div class="header__bar">
+        <a class="brand" href="#main" aria-label="КОНТУР — на главную">
+          <span class="brand__mark">КОНТУР</span>
+          <span class="brand__tag">архстудия</span>
+        </a>
+
+        <nav class="nav" aria-label="Основная навигация">
+          <a class="nav__link" href="#projects">Проекты</a>
+          <a class="nav__link" href="#services">Услуги</a>
+          <a class="nav__link" href="#process">Процесс</a>
+          <a class="nav__link" href="#team">Студия</a>
+          <a class="nav__link" href="#contact">Контакты</a>
+        </nav>
+
+        <div class="header__actions">
+          <a class="btn btn--accent" href="#contact">Обсудить проект</a>
+          <button class="burger" type="button" data-burger
+                  aria-expanded="false" aria-controls="nav-panel" aria-label="Открыть меню">
+            <span class="burger__box" aria-hidden="true">
+              <span class="burger__line"></span>
+              <span class="burger__line"></span>
+              <span class="burger__line"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- mobile panel -->
+    <div class="nav-panel" id="nav-panel" data-nav-panel hidden>
+      <ul class="nav-panel__list">
+        <li><a class="nav-panel__link" href="#projects">Проекты</a></li>
+        <li><a class="nav-panel__link" href="#services">Услуги</a></li>
+        <li><a class="nav-panel__link" href="#process">Процесс</a></li>
+        <li><a class="nav-panel__link" href="#team">Студия</a></li>
+        <li><a class="nav-panel__link" href="#contact">Контакты</a></li>
+      </ul>
+      <a class="btn btn--accent" href="#contact">Обсудить проект</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero s-concrete" aria-labelledby="hero-word">
+      <div class="container">
+        <div class="hero__grid">
+          <div class="hero__lead">
+            <span class="hero__kicker label" data-reveal>Архитектура · Интерьеры · Москва</span>
+            <h1 class="hero__manifest" data-reveal>Проектируем светом</h1>
+            <p class="hero__sub" data-reveal>
+              Жилые и общественные пространства, в которых форму задаёт свет,
+              а материал говорит честно.
+            </p>
+            <div class="hero__cta" data-reveal>
+              <a class="btn btn--accent" href="#projects">Смотреть проекты</a>
+              <span class="hero__techlabel">12 лет · 48 объектов</span>
+            </div>
+          </div>
+
+          <figure class="hero__media" data-reveal>
+            <img src="img/hero.jpg" alt="Геометрический фасад современного здания на фоне ясного неба"
+                 width="1600" height="2400" loading="eager" decoding="async" />
+            <span class="chip">МОСКВА · 2024</span>
+          </figure>
+        </div>
+      </div>
+
+      <!-- SIGNATURE viewport-width word, clip-wipe -->
+      <div class="hero__word-wrap">
+        <span class="hero__word" id="hero-word" data-reveal-head>СВЕТ<span class="dot">.</span></span>
+      </div>
+
+      <div class="hero__ruler ruler" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section s-concrete" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="projects__head">
+          <h2 class="projects__title" id="projects-title" data-reveal-head>Проекты</h2>
+          <span class="projects__count" data-reveal>Избранное — 2021–2024</span>
+        </div>
+
+        <div class="projects__grid">
+
+          <article class="project" data-reveal data-scale>
+            <a class="project__media" href="#contact" aria-label="Проект: Дом у леса">
+              <img src="img/project-1.jpg" alt="Современный интерьер с изогнутой минималистичной лестницей"
+                   width="1600" height="2138" loading="lazy" decoding="async" />
+            </a>
+            <div class="project__caption">
+              <span class="project__index" aria-hidden="true"></span>
+              <h3 class="project__name">Дом у леса</h3>
+            </div>
+            <div class="project__chips">
+              <span class="chip">320 М²</span>
+              <span class="chip">2024</span>
+              <span class="chip">МОСКВА</span>
+            </div>
+            <p class="project__meta">Частная резиденция · сдано</p>
+          </article>
+
+          <article class="project" data-reveal data-scale>
+            <a class="project__media" href="#contact" aria-label="Проект: Галерея «Грань»">
+              <img src="img/project-2.jpg" alt="Солнечные геометрические узоры интерьера музея"
+                   width="1600" height="1067" loading="lazy" decoding="async" />
+            </a>
+            <div class="project__caption">
+              <span class="project__index" aria-hidden="true"></span>
+              <h3 class="project__name">Галерея «Грань»</h3>
+            </div>
+            <div class="project__chips">
+              <span class="chip">1 200 М²</span>
+              <span class="chip">2023</span>
+              <span class="chip">КАЗАНЬ</span>
+            </div>
+            <p class="project__meta">Общественное пространство · сдано</p>
+          </article>
+
+          <article class="project" data-reveal data-scale>
+            <a class="project__media" href="#contact" aria-label="Проект: Бизнес-квартал «Ось»">
+              <img src="img/project-3.jpg" alt="Фасад современного здания из стекла и стали"
+                   width="1600" height="1067" loading="lazy" decoding="async" />
+            </a>
+            <div class="project__caption">
+              <span class="project__index" aria-hidden="true"></span>
+              <h3 class="project__name">Квартал «Ось»</h3>
+            </div>
+            <div class="project__chips">
+              <span class="chip">8 400 М²</span>
+              <span class="chip">2023</span>
+              <span class="chip">МОСКВА</span>
+            </div>
+            <p class="project__meta">Архитектурное проектирование</p>
+          </article>
+
+          <article class="project" data-reveal data-scale>
+            <a class="project__media" href="#contact" aria-label="Проект: Резиденция «Линия»">
+              <img src="img/project-4.jpg" alt="Современная архитектура со строгими чёткими линиями"
+                   width="1600" height="2400" loading="lazy" decoding="async" />
+            </a>
+            <div class="project__caption">
+              <span class="project__index" aria-hidden="true"></span>
+              <h3 class="project__name">Резиденция «Линия»</h3>
+            </div>
+            <div class="project__chips">
+              <span class="chip">540 М²</span>
+              <span class="chip">2022</span>
+              <span class="chip">СОЧИ</span>
+            </div>
+            <p class="project__meta">Жилой интерьер · сдано</p>
+          </article>
+
+          <article class="project" data-reveal data-scale>
+            <a class="project__media" href="#contact" aria-label="Проект: Материал и фактура">
+              <img src="img/detail.jpg" alt="Крупный план фактуры бетонной стены, серое и белое"
+                   width="1600" height="1069" loading="lazy" decoding="async" />
+            </a>
+            <div class="project__caption">
+              <span class="project__index" aria-hidden="true"></span>
+              <h3 class="project__name">Лофт «Фактура»</h3>
+            </div>
+            <div class="project__chips">
+              <span class="chip">96 М²</span>
+              <span class="chip">2022</span>
+              <span class="chip">МОСКВА</span>
+            </div>
+            <p class="project__meta">Жилой интерьер · сдано</p>
+          </article>
+
+          <article class="project" data-reveal data-scale>
+            <a class="project__media" href="#contact" aria-label="Проект: Студия «Контур»">
+              <img src="img/portrait-2.jpg" alt="Архитектор работает над макетом в дизайн-студии"
+                   width="1600" height="2400" loading="lazy" decoding="async" />
+            </a>
+            <div class="project__caption">
+              <span class="project__index" aria-hidden="true"></span>
+              <h3 class="project__name">Шоурум «Макет»</h3>
+            </div>
+            <div class="project__chips">
+              <span class="chip">210 М²</span>
+              <span class="chip">2021</span>
+              <span class="chip">МОСКВА</span>
+            </div>
+            <p class="project__meta">Общественное пространство</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MANIFESTO (dark band) ============ -->
+    <section class="manifesto s-ink u-bleed" aria-labelledby="manifesto-credo">
+      <div class="u-wrap">
+        <div class="manifesto__inner">
+          <span class="manifesto__label label" data-reveal>Манифест</span>
+          <p class="manifesto__credo" id="manifesto-credo" data-reveal-head>
+            Мы не строим стены.<br />Мы формируем <span class="u-accent">пространство</span>.
+          </p>
+        </div>
+
+        <div class="manifesto__foot">
+          <div class="manifesto__stat" data-reveal>
+            <span class="manifesto__num">48</span>
+            <span class="manifesto__cap">сданных объектов</span>
+          </div>
+          <div class="manifesto__stat" data-reveal data-reveal-delay="1">
+            <span class="manifesto__num">12<span class="u-accent"> лет</span></span>
+            <span class="manifesto__cap">студии</span>
+          </div>
+          <div class="manifesto__stat" data-reveal data-reveal-delay="2">
+            <span class="manifesto__num">9</span>
+            <span class="manifesto__cap">городов России</span>
+          </div>
+        </div>
+      </div>
+      <div class="ruler ruler--dark" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ SERVICES (bento) ============ -->
+    <section class="section s-white" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="services__head">
+          <h2 class="services__title" id="services-title" data-reveal-head>Услуги</h2>
+          <p class="services__note" data-reveal>
+            Полный цикл — от первого эскиза до завершённого надзора на площадке.
+          </p>
+        </div>
+
+        <div class="bento" data-reveal>
+          <a class="tile tile--hero" href="#contact">
+            <div class="tile__body">
+              <h3 class="tile__name">Жилые интерьеры</h3>
+              <p class="tile__desc">
+                Квартиры, дома и резиденции — продуманные сценарии света,
+                материала и движения по пространству.
+              </p>
+            </div>
+            <span class="tile__arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="tile tile--wide" href="#contact">
+            <div class="tile__body">
+              <h3 class="tile__name">Общественные пространства</h3>
+              <p class="tile__desc">Галереи, офисы, ритейл и гостеприимство.</p>
+            </div>
+            <span class="tile__arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="tile" href="#contact">
+            <div class="tile__body">
+              <h3 class="tile__name">Архитектурное проектирование</h3>
+              <p class="tile__desc">Объёмы, фасады, рабочая документация.</p>
+            </div>
+            <span class="tile__arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="tile" href="#contact">
+            <div class="tile__body">
+              <h3 class="tile__name">Авторский надзор</h3>
+              <p class="tile__desc">Контроль на площадке до сдачи объекта.</p>
+            </div>
+            <span class="tile__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS (timeline) ============ -->
+    <section class="section s-concrete2" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="process__head">
+          <h2 class="process__title" id="process-title" data-reveal-head>Процесс</h2>
+          <p class="process__sub" data-reveal>
+            Пять этапов, один контур ответственности — от идеи до ключей.
+          </p>
+        </div>
+
+        <div class="steps" data-reveal>
+          <div class="step">
+            <span class="step__tick" aria-hidden="true"></span>
+            <h3 class="step__name">Эскиз</h3>
+            <p class="step__desc">Концепция, объём, сценарий пространства.</p>
+          </div>
+          <div class="step">
+            <span class="step__tick" aria-hidden="true"></span>
+            <h3 class="step__name">Проект</h3>
+            <p class="step__desc">Планировки, визуализации, материалы.</p>
+          </div>
+          <div class="step">
+            <span class="step__tick" aria-hidden="true"></span>
+            <h3 class="step__name">Рабочка</h3>
+            <p class="step__desc">Рабочая документация и спецификации.</p>
+          </div>
+          <div class="step">
+            <span class="step__tick" aria-hidden="true"></span>
+            <h3 class="step__name">Надзор</h3>
+            <p class="step__desc">Авторский контроль на площадке.</p>
+          </div>
+          <div class="step">
+            <span class="step__tick" aria-hidden="true"></span>
+            <h3 class="step__name">Сдача</h3>
+            <p class="step__desc">Готовый объект и передача ключей.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INTERLUDE (full-bleed material moment) ============ -->
+    <section class="interlude u-bleed" aria-label="Материал и свет">
+      <div class="interlude__media" aria-hidden="true">
+        <img src="img/detail.jpg" alt="" width="1600" height="1069"
+             loading="lazy" decoding="async" />
+      </div>
+      <div class="interlude__inner">
+        <span class="interlude__label label" data-reveal>Материал · Свет</span>
+        <p class="interlude__line" data-reveal-head>
+          Бетон, дерево и <span class="u-accent">свет</span> —<br />честный язык формы.
+        </p>
+      </div>
+      <span class="interlude__tech" data-reveal>52°N · ЕСТЕСТВЕННЫЙ СВЕТ</span>
+    </section>
+
+    <!-- ============ TEAM / ABOUT ============ -->
+    <section class="section s-white" id="team" aria-labelledby="team-title">
+      <div class="container">
+        <div class="team__grid">
+          <div class="team__copy">
+            <span class="team__label label" data-reveal>Студия</span>
+            <h2 class="team__title" id="team-title" data-reveal-head>
+              Союз инженеров и художников
+            </h2>
+            <p class="team__text" data-reveal>
+              «КОНТУР» — это инженерная точность и художественная смелость в одной команде.
+            </p>
+            <p class="team__text" data-reveal>
+              Мы держим проект от первой линии до последнего шва на площадке —
+              без посредников и потери смысла.
+            </p>
+          </div>
+
+          <div class="team__photos" data-reveal>
+            <figure class="team__figure">
+              <img class="u-gray" src="img/portrait-1.jpg"
+                   alt="Архитектор с проектными чертежами и каской"
+                   width="1600" height="1067" loading="lazy" decoding="async" />
+              <figcaption class="team__cap">
+                Анна Орлова
+                <span class="team__role">Главный архитектор</span>
+              </figcaption>
+            </figure>
+            <figure class="team__figure">
+              <img class="u-gray" src="img/portrait-2.jpg"
+                   alt="Дизайнер за работой над архитектурным макетом"
+                   width="1600" height="2400" loading="lazy" decoding="async" />
+              <figcaption class="team__cap">
+                Дмитрий Лебедев
+                <span class="team__role">Ведущий дизайнер</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section s-concrete" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact__grid">
+
+          <div class="contact__form-wrap">
+            <span class="contact__label label" data-reveal>Бриф</span>
+            <h2 class="contact__title" id="contact-title" data-reveal-head>Обсудить проект</h2>
+            <p class="contact__intro" data-reveal>
+              Коротко о задаче — вернёмся с предложением в течение рабочего дня.
+            </p>
+
+            <form class="form" data-form novalidate data-reveal>
+              <div class="form__row form__row--2">
+                <div class="field">
+                  <label class="field__label" for="f-name">Имя <span class="req">*</span></label>
+                  <input id="f-name" name="name" type="text" required
+                         autocomplete="name" placeholder="Как к вам обращаться" />
+                  <span class="field__err" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f-contact">E-mail или телефон <span class="req">*</span></label>
+                  <input id="f-contact" name="email" type="text" required
+                         autocomplete="email" placeholder="вы@почта.ру / +7…" />
+                  <span class="field__err" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="f-type">Тип проекта</label>
+                <select id="f-type" name="type">
+                  <option value="">Выберите направление</option>
+                  <option>Жилой интерьер</option>
+                  <option>Общественное пространство</option>
+                  <option>Архитектурное проектирование</option>
+                  <option>Авторский надзор</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="f-msg">Задача <span class="req">*</span></label>
+                <textarea id="f-msg" name="message" required rows="3"
+                          placeholder="Площадь, город, сроки, что важно…"></textarea>
+                <span class="field__err" aria-live="polite"></span>
+              </div>
+
+              <div class="form__foot">
+                <button class="btn btn--accent" type="submit">Отправить бриф</button>
+                <p class="form__note">Нажимая, вы соглашаетесь на обработку данных.</p>
+              </div>
+              <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="contact__map">
+            <div class="contact__pin">
+              <span class="label">Студия</span>
+              <span>Москва, ул. Архитектора Власова, 12</span>
+            </div>
+            <iframe
+              title="Карта — расположение студии КОНТУР в Москве"
+              src="https://yandex.ru/map-widget/v1/?ll=37.547%2C55.681&z=14&l=map"
+              width="100%" height="100%" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER (dark band) ============ -->
+  <footer class="footer s-ink u-bleed">
+    <div class="u-wrap">
+      <div class="footer__top">
+        <div class="footer__brand-cell" data-reveal>
+          <div class="footer__brand">КОНТУР</div>
+          <p class="footer__tag">Архитектурно-интерьерная студия. <span class="u-accent">Проектируем светом.</span></p>
+        </div>
+
+        <div data-reveal>
+          <h4 class="footer__col-title">Навигация</h4>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#projects">Проекты</a></li>
+            <li><a class="footer__link" href="#services">Услуги</a></li>
+            <li><a class="footer__link" href="#process">Процесс</a></li>
+            <li><a class="footer__link" href="#team">Студия</a></li>
+          </ul>
+        </div>
+
+        <div data-reveal>
+          <h4 class="footer__col-title">Контакты</h4>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="mailto:studio@kontur.ru">studio@kontur.ru</a></li>
+            <li><a class="footer__link" href="tel:+74950000000">+7 495 000 00 00</a></li>
+            <li><a class="footer__link" href="#contact">Обсудить проект</a></li>
+          </ul>
+        </div>
+
+        <div data-reveal>
+          <h4 class="footer__col-title">Соцсети</h4>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#main">Telegram</a></li>
+            <li><a class="footer__link" href="#main">Behance</a></li>
+            <li><a class="footer__link" href="#main">Pinterest</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom" data-reveal>
+        <span class="footer__copy">© 2024 Студия КОНТУР</span>
+        <span class="footer__legal">Москва · Россия</span>
+      </div>
+    </div>
+    <div class="ruler ruler--dark" aria-hidden="true"></div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

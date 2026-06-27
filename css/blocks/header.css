@@ -1,0 +1,204 @@
+/* ============================================================
+   header.css — masthead · «КОНТУР»
+   Fixed «drafting-board» masthead: transparent over the hero,
+   then a 1px graphite hairline + concrete paper on scroll
+   (.is-scrolled). SHARP 0px everywhere, 1px hairline framing,
+   NO shadows. Concrete / ink / orange. Orange ≤10% — reserved
+   for the CTA, the active/hover nav underline, and the brand tick.
+   Mobile: hairline burger + full-bleed slide-down panel.
+   Reveal: this block uses NO data-reveal hooks (always visible);
+   it never invents its own opacity gating.
+   ============================================================ */
+
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-header);
+  /* hairline reserved even when transparent so height never jumps */
+  border-bottom: 1px solid transparent;
+  transition: background var(--dur) var(--ease),
+              border-color var(--dur) var(--ease);
+}
+
+/* paper + hairline once the page is scrolled off the hero top */
+.header.is-scrolled {
+  background: var(--concrete);
+  border-bottom-color: var(--line);
+}
+
+.header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-md);
+  min-height: 68px;
+}
+
+/* ---- Brand — wordmark «КОНТУР» + technical tagline ---- */
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .6em;
+  flex: 0 0 auto;
+}
+.brand__mark {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1rem + .55vw, 1.4rem);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.brand__tag {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: .58rem;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--ink);
+  opacity: .6;
+}
+/* tiny orange tick — technical callout, sharp 1px square */
+.brand__tag::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: .5em;
+  background: var(--orange);
+  vertical-align: baseline;
+}
+
+/* ---- Desktop nav — all-caps Space Grotesk labels ---- */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 2.2rem);
+}
+.nav__link {
+  position: relative;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  padding-block: .35em;
+  color: var(--ink);
+  transition: color var(--dur) var(--ease);
+}
+/* orange wipe underline — active/hover accent */
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--orange);
+  transition: width var(--dur) var(--ease);
+}
+.nav__link:hover,
+.nav__link:focus-visible { color: var(--orange); }
+.nav__link:hover::after,
+.nav__link:focus-visible::after { width: 100%; }
+
+/* ---- Actions (CTA + burger) ---- */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  flex: 0 0 auto;
+}
+/* tighter masthead button than the global default */
+.header .btn { padding: .72em 1.25em; }
+
+/* ---- Burger — sharp 1px box, 44px hit area ---- */
+.burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: var(--bd-strong);
+  background: transparent;
+  transition: background var(--dur) var(--ease);
+}
+.burger:hover { background: var(--concrete-2); }
+.burger__box {
+  position: relative;
+  width: 20px;
+  height: 14px;
+}
+.burger__line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--ink);
+  transition: transform var(--dur) var(--ease),
+              opacity var(--dur) var(--ease);
+}
+.burger__line:nth-child(1) { top: 0; }
+.burger__line:nth-child(2) { top: 6px; }
+.burger__line:nth-child(3) { top: 12px; }
+/* → X on open (state driven by .is-active, set from aria-expanded in JS) */
+.burger.is-active .burger__line:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.burger.is-active .burger__line:nth-child(2) { opacity: 0; }
+.burger.is-active .burger__line:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* ---- Mobile slide-down panel ---- */
+.nav-panel {
+  position: fixed;
+  inset: 68px 0 auto 0;
+  z-index: var(--z-nav-panel);
+  background: var(--concrete);
+  border-top: var(--bd-hair);
+  border-bottom: var(--bd-strong);
+  padding: var(--sp-lg) var(--pad-x) var(--sp-xl);
+  transform: translateY(-12px);
+  opacity: 0;
+  transition: transform var(--dur) var(--ease),
+              opacity var(--dur) var(--ease);
+}
+.nav-panel.is-open {
+  transform: translateY(0);
+  opacity: 1;
+}
+.nav-panel[hidden] { display: none; }
+
+.nav-panel__list {
+  display: grid;
+  gap: 0;
+}
+.nav-panel__link {
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 7vw, 2.4rem);
+  letter-spacing: var(--track-tight);
+  line-height: 1.1;
+  padding-block: .42em;
+  border-bottom: var(--bd-hair);
+  transition: color var(--dur) var(--ease),
+              padding-left var(--dur) var(--ease);
+}
+.nav-panel__link:hover,
+.nav-panel__link:focus-visible {
+  color: var(--orange);
+  padding-left: .25em;
+}
+.nav-panel .btn {
+  margin-top: var(--sp-lg);
+  width: 100%;
+}
+
+/* ---- Responsive — collapse to burger ---- */
+@media (max-width: 860px) {
+  .nav { display: none; }
+  .header__actions .btn { display: none; }
+  .burger { display: inline-flex; }
+}
+
+/* scroll-lock when the mobile panel is open (class set by nav.js) */
+body.nav-locked { overflow: hidden; }

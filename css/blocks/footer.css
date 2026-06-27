@@ -1,0 +1,155 @@
+/* ============================================================
+   footer.css — dark --ink band. Brutalist footer with sharp 1px
+   hairlines, all-caps labels, semantic links, reveal hooks, ruler.
+   Wide layout, fluid clamp(), AA contrast, 390px-safe mobile reflow.
+   ============================================================ */
+
+/* ---- Container & rhythm ---- */
+.footer {
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+  position: relative;
+}
+
+/* ---- Top grid: brand (wide) + 3 nav columns ---- */
+.footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--line-on-dark);
+}
+
+/* ---- Brand cell (left, wide): wordmark + tagline ---- */
+.footer__brand-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+}
+.footer__brand {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.4rem);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--on-dark);
+  line-height: 1.08;
+}
+.footer__tag {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--on-dark);
+  opacity: .75;
+  max-width: 28ch;
+}
+.footer__tag .u-accent {
+  color: var(--orange);
+  font-weight: 500;
+}
+
+/* ---- Column: title + list ---- */
+.footer > div:nth-child(2) > div,
+.footer > div:nth-child(2) > div > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+}
+
+/* all-caps column titles (orange) — sharp label + hairline before */
+.footer__col-title {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--orange);
+  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+}
+.footer__col-title::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: var(--orange);
+  flex-shrink: 0;
+}
+
+/* ---- List: semantic links with hover accent ---- */
+.footer__list {
+  display: grid;
+  gap: var(--sp-xs);
+}
+.footer__link {
+  font-size: var(--fs-body);
+  line-height: var(--lh-snug);
+  color: var(--on-dark);
+  opacity: .80;
+  transition: opacity var(--dur) var(--ease), color var(--dur) var(--ease);
+  word-break: break-word;
+}
+.footer__link:hover,
+.footer__link:focus-visible {
+  opacity: 1;
+  color: var(--orange);
+}
+
+/* ---- Bottom: copyright + location (separated by hairline) ---- */
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-lg);
+  flex-wrap: wrap;
+  padding-block: var(--sp-lg);
+}
+.footer__copy,
+.footer__legal {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--on-dark);
+  opacity: .60;
+  line-height: 1.2;
+}
+
+/* ============================================================
+   MOBILE REFLOW — maintain BEM specificity, no 390px overflow
+   ============================================================ */
+
+/* tablet: 2-column layout, brand spans both */
+@media (max-width: 860px) {
+  .footer__top {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .footer__top > .footer__brand-cell {
+    grid-column: 1 / -1;
+  }
+  .footer__top > div:nth-child(n + 2) {
+    grid-column: auto;
+  }
+}
+
+/* mobile: single column stack */
+@media (max-width: 480px) {
+  .footer__top {
+    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .footer__top > .footer__brand-cell {
+    grid-column: 1;
+  }
+  .footer__top > div:nth-child(n + 2) {
+    grid-column: 1;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-md);
+    padding-block: var(--sp-md);
+  }
+}

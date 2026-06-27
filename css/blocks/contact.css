@@ -1,0 +1,334 @@
+/* ============================================================
+   contact.css — «КОНТУР» · project-brief form + map.
+   BEM block: .contact
+   Surface: .s-concrete (set on the <section> in HTML).
+   Layout: asymmetric 12-col editorial grid — form left (7 cols),
+   map right (5 cols) on wide; stacks single-column ≤ 860px.
+   Inputs: bottom-border only, transparent bg, orange focus line.
+   Map: hairline-framed iframe, grayscale-tinted.
+   Reveals: ONLY toggle .is-revealed — all motion defined in base.css.
+   No shadows. No radius. 1px hairlines define everything.
+   ============================================================ */
+
+/* ---- Section header ---- */
+.contact__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-md);
+  flex-wrap: wrap;
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+  border-bottom: var(--bd-hair);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* ---- Grid: form 7 | map 5 (on 12 col) ---- */
+.contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 0;
+  border: var(--bd-hair);
+}
+
+/* ---- Left: form wrap ---- */
+.contact__form-wrap {
+  padding: clamp(2rem, 4vw, 3.5rem);
+  border-right: var(--bd-hair);
+}
+
+/* label with orange rule prefix */
+.contact__label {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  margin-bottom: var(--sp-md);
+}
+.contact__label::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--orange);
+  flex-shrink: 0;
+}
+
+/* display-scale heading */
+.contact__title {
+  font-size: var(--fs-h1);
+  letter-spacing: var(--track-tight);
+  line-height: var(--lh-head);
+  margin-bottom: var(--sp-xs);
+}
+
+.contact__intro {
+  font-size: var(--fs-body);
+  color: var(--ink);
+  opacity: .72;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  max-width: 40ch;
+}
+
+/* ---- Info strip below intro (chips) ---- */
+.contact__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-xs);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
+  border-bottom: var(--bd-soft);
+}
+
+/* ---- Form layout ---- */
+.form {
+  display: grid;
+  gap: var(--sp-lg);
+}
+
+.form__row {
+  display: grid;
+  gap: var(--sp-lg);
+}
+
+@media (min-width: 560px) {
+  .form__row--2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---- Field ---- */
+.field {
+  display: grid;
+  gap: .4em;
+}
+
+.field__label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.field__label .req {
+  color: var(--orange);
+}
+
+/* inputs: flat, bottom-border only */
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: var(--bd-strong);
+  border-radius: 0;
+  padding: .7em 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--ink);
+  transition: border-color var(--dur) var(--ease);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--ink);
+  opacity: .38;
+}
+
+/* select: custom arrow via background */
+.field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2318181a' stroke-width='1.2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .1em center;
+  padding-right: 1.6em;
+  cursor: pointer;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: none;
+  border-bottom-color: var(--orange);
+}
+
+/* focus-visible ring kept for keyboard nav */
+.field input:focus-visible,
+.field textarea:focus-visible,
+.field select:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 5.5em;
+  line-height: var(--lh-body);
+}
+
+/* invalid state */
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-bottom-color: var(--orange-deep);
+}
+
+/* per-field error line */
+.field__err {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  color: var(--orange-deep);
+  min-height: 1em;
+  line-height: 1.3;
+}
+
+/* ---- Form footer ---- */
+.form__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-md);
+  flex-wrap: wrap;
+  padding-top: var(--sp-sm);
+  border-top: var(--bd-soft);
+}
+
+.form__note {
+  font-size: var(--fs-small);
+  opacity: .55;
+  max-width: 26ch;
+  line-height: var(--lh-snug);
+}
+
+.form .btn {
+  padding: 1em 2em;
+  flex-shrink: 0;
+}
+
+/* global status line */
+.form__status {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  min-height: 1.2em;
+  line-height: 1.4;
+}
+.form__status[data-state="ok"]  { color: var(--orange); }
+.form__status[data-state="err"] { color: var(--orange-deep); }
+
+/* ---- Right: map ---- */
+.contact__map {
+  position: relative;
+  min-height: 520px;
+  background: var(--concrete-2);
+  overflow: hidden;
+}
+
+/* grayscale-tinted iframe, edge-to-edge inside panel */
+.contact__map iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  filter: grayscale(.55) contrast(1.05) brightness(.96);
+}
+
+/* address overlay chip */
+.contact__pin {
+  position: absolute;
+  left: var(--sp-md);
+  top: var(--sp-md);
+  z-index: 2;
+  background: var(--white);
+  border: var(--bd-hair);
+  padding: var(--sp-sm) var(--sp-md);
+  display: grid;
+  gap: .25em;
+  max-width: 22ch;
+  pointer-events: none;
+}
+
+.contact__pin .label {
+  color: var(--orange);
+}
+
+.contact__pin span:last-child {
+  font-size: var(--fs-small);
+  line-height: var(--lh-snug);
+  color: var(--ink);
+}
+
+/* ---- Aside: direct contacts (below map or beside form) ---- */
+.contact__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-lg);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-top: var(--bd-hair);
+}
+
+.contact__aside-item {
+  display: grid;
+  gap: .25em;
+}
+
+.contact__aside-item .label {
+  color: var(--orange);
+}
+
+.contact__aside-item a {
+  font-size: var(--fs-body);
+  color: var(--ink);
+  transition: color var(--dur-fast) var(--ease);
+}
+.contact__aside-item a:hover {
+  color: var(--orange);
+}
+
+/* ---- Ruler under section ---- */
+.contact__ruler {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* ============================================================
+   MOBILE — stack single column ≤ 860px
+   nth-child specificity matches the desktop rules above.
+   ============================================================ */
+@media (max-width: 860px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* override right border from desktop */
+  .contact__form-wrap {
+    border-right: 0;
+    border-bottom: var(--bd-hair);
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+  }
+
+  .contact__map {
+    min-height: 320px;
+  }
+
+  .contact__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ---- Very narrow: keep form__row--2 stacked ---- */
+@media (max-width: 559px) {
+  .form__row--2 {
+    grid-template-columns: 1fr;
+  }
+
+  .form__foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

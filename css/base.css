@@ -1,0 +1,245 @@
+/* ============================================================
+   base.css — reset, primitives, global reveal contract · «КОНТУР»
+   Loaded after settings.css. Owns: reset, base type, .container,
+   bleed/wrap utilities, surface bands, hairline helpers, the
+   .ruler tick-scale, skip-link, focus-visible, and the ONE global
+   reveal contract (+ reduced-motion blanket).
+   ============================================================ */
+
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  overflow-x: clip;            /* giant word / full-bleed never scroll x */
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+body {
+  overflow-x: hidden;
+  background: var(--concrete);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, picture, video, canvas, svg { display: block; max-width: 100%; }
+img { height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; padding: 0; }
+:where(h1, h2, h3, h4) { font-weight: 700; line-height: var(--lh-head); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ---- Base type ---- */
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+  letter-spacing: var(--track-tight);
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+
+/* ---- Layout primitives ---- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--pad-x);
+}
+
+/* full-bleed: break out of the container to viewport edges */
+.u-bleed {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+
+/* re-wrap inner content of a bleed band back to container width */
+.u-wrap {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--pad-x);
+}
+
+/* grayscale portraits / b&w imagery */
+.u-gray { filter: grayscale(1) contrast(1.02); }
+
+/* ---- Section rhythm ---- */
+.section { padding-block: var(--section-gap); }
+
+/* ---- Surface bands ---- */
+.s-concrete  { background: var(--concrete); color: var(--ink); }
+.s-concrete2 { background: var(--concrete-2); color: var(--ink); }
+.s-white     { background: var(--white); color: var(--ink); }
+.s-ink       { background: var(--ink); color: var(--on-dark); }
+.s-ink :where(h1, h2, h3, h4) { color: var(--on-dark); }
+
+/* ---- Hairline helpers ---- */
+.hr        { border: 0; border-top: var(--bd-hair); }
+.hr-strong { border: 0; border-top: var(--bd-strong); }
+.hr-ink    { border: 0; border-top: 1px solid var(--line-on-dark); }
+.line-top    { border-top: var(--bd-hair); }
+.line-bottom { border-bottom: var(--bd-hair); }
+
+/* ---- Labels / tech data ---- */
+.label,
+.u-label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* technical chip — sharp 1px box (e.g. «320 М²», «2023», «СДАНО») */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  padding: .42em .7em;
+  border: var(--bd-hair);
+  line-height: 1;
+  white-space: nowrap;
+}
+.chip--accent { border-color: var(--orange); color: var(--orange); }
+.s-ink .chip { border-color: var(--line-on-dark); }
+
+/* accent helper */
+.u-accent { color: var(--orange); }
+
+/* ---- Ruler — millimetre 1px tick scale ----
+   thin band of repeating graphite ticks; used under hero/section edges */
+.ruler {
+  height: var(--ruler-h);
+  width: 100%;
+  border-top: var(--bd-hair);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--ruler-tick) 0,
+    var(--ruler-tick) 1px,
+    transparent 1px,
+    transparent var(--ruler-gap)
+  );
+  /* ticks hang from the top hairline, not full height */
+  background-size: 100% 7px;
+  background-repeat: no-repeat;
+  background-position: top left;
+}
+.ruler--dark {
+  border-top-color: var(--line-on-dark);
+  --ruler-tick: var(--line-on-dark);
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  padding: .95em 1.6em;
+  border: var(--bd-strong);
+  background: transparent;
+  color: var(--ink);
+  transition: background var(--dur) var(--ease),
+              color var(--dur) var(--ease),
+              border-color var(--dur) var(--ease);
+}
+.btn:hover { background: var(--ink); color: var(--on-dark); }
+
+.btn--accent {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--white);
+}
+.btn--accent:hover { background: var(--orange-deep); border-color: var(--orange-deep); color: var(--white); }
+
+.s-ink .btn { border-color: var(--on-dark); color: var(--on-dark); }
+.s-ink .btn:hover { background: var(--on-dark); color: var(--ink); }
+.s-ink .btn--accent { background: var(--orange); border-color: var(--orange); color: var(--white); }
+.s-ink .btn--accent:hover { background: var(--orange-deep); border-color: var(--orange-deep); }
+
+/* ---- Skip link ---- */
+.skip-link {
+  position: absolute;
+  left: var(--sp-sm);
+  top: -100%;
+  z-index: var(--z-skip);
+  background: var(--ink);
+  color: var(--on-dark);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  padding: .8em 1.2em;
+}
+.skip-link:focus { top: var(--sp-sm); }
+
+/* ---- Focus-visible (orange) ---- */
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   GLOBAL REVEAL CONTRACT — defined ONCE here.
+   Blocks only ever toggle .is-revealed (added by reveal.js).
+   - [data-reveal]      → opacity + translateY rise
+   - [data-reveal-head] → clip-path wipe left→right (headlines)
+   reduced-motion: everything shown immediately (blanket below).
+   ============================================================ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--reveal-rise));
+  transition: opacity var(--dur-block) var(--ease),
+              transform var(--dur-block) var(--ease);
+  will-change: opacity, transform;
+}
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+[data-reveal-head] {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--dur-head) var(--ease);
+  will-change: clip-path;
+}
+[data-reveal-head].is-revealed {
+  clip-path: inset(0 0 0 0);
+}
+
+/* staggered children: optional delay steps */
+[data-reveal-delay="1"] { transition-delay: .08s; }
+[data-reveal-delay="2"] { transition-delay: .16s; }
+[data-reveal-delay="3"] { transition-delay: .24s; }
+[data-reveal-delay="4"] { transition-delay: .32s; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal-head] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}

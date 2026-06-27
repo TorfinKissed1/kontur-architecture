@@ -1,0 +1,211 @@
+/* ============================================================
+   team.css — BEM block «team» · «КОНТУР» architecture studio
+   Section surface: s-white (white paper panel).
+   Layout: asymmetric 2-col editorial grid (copy left, photos right),
+   large portraits with asymmetric vertical offset, 1px hairline
+   framing, 0px radius, no shadows. Reveals via .is-revealed only.
+   ============================================================ */
+
+/* ---- Top ruler hairline — decorative «lineyка» ---- */
+.team::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: var(--ruler-h);
+  border-top: var(--bd-hair);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--line) 0,
+    var(--line) 1px,
+    transparent 1px,
+    transparent var(--ruler-gap, 9px)
+  );
+  background-size: 100% 7px;
+  background-repeat: no-repeat;
+  background-position: top left;
+  margin-bottom: var(--section-gap);
+}
+
+/* ---- Grid: asymmetric 5 / 7 editorial columns ---- */
+.team__grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 0 var(--col-gap);
+  align-items: start;
+}
+
+/* ---- Copy column — sticky so it floats against tall photo strip ---- */
+.team__copy {
+  position: sticky;
+  top: calc(4rem + var(--sp-lg));
+  max-width: 46ch;
+  padding-right: var(--sp-lg);
+}
+
+/* Label: inline with orange leading dash */
+.team__label {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  color: var(--ink);
+  opacity: .7;
+  margin-bottom: var(--sp-md);
+}
+.team__label::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--orange);
+  flex-shrink: 0;
+}
+
+/* Section headline — clip-wipe reveal via [data-reveal-head] */
+.team__title {
+  font-family: var(--font-head);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  letter-spacing: var(--track-tight);
+  line-height: var(--lh-head);
+  color: var(--ink);
+  margin-bottom: var(--sp-lg);
+}
+
+/* Body paragraphs */
+.team__text {
+  font-family: var(--font-body);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--ink);
+  opacity: .88;
+  margin-bottom: var(--sp-sm);
+}
+.team__text + .team__text {
+  font-size: var(--fs-body);
+  opacity: .74;
+}
+.team__text:last-child { margin-bottom: 0; }
+
+/* Orange accent bar — constructivist full-stop under copy */
+.team__copy::after {
+  content: '';
+  display: block;
+  width: 2px;
+  height: clamp(2rem, 4.5vw, 3.5rem);
+  background: var(--orange);
+  margin-top: var(--sp-xl);
+}
+
+/* ---- Photos column ---- */
+.team__photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--col-gap);
+  align-items: end;
+}
+
+/* ---- Figure cards: sharp 1px hairline frame ---- */
+.team__figure {
+  margin: 0;
+  border: var(--bd-hair);
+  background: var(--concrete);
+  display: flex;
+  flex-direction: column;
+}
+
+/* First portrait: taller + shifted UP for scale drama */
+.team__photos .team__figure:nth-child(1) {
+  align-self: start;
+  margin-top: calc(-1 * clamp(2rem, 6vw, 4.5rem));
+}
+
+/* Portrait images — sharp, high-contrast, b&w (u-gray applied inline) */
+.team__figure img {
+  display: block;
+  width: 100%;
+  height: clamp(22rem, 44vw, 36rem);
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* First figure taller for asymmetric composition */
+.team__photos .team__figure:nth-child(1) img {
+  height: clamp(28rem, 54vw, 46rem);
+}
+
+/* ---- Caption + role beneath photo, inside hairline frame ---- */
+.team__cap {
+  display: block;
+  padding: var(--sp-xs) var(--sp-sm);
+  border-top: var(--bd-hair);
+  background: var(--white);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: var(--lh-snug);
+  color: var(--ink);
+}
+
+.team__role {
+  display: block;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-top: .25em;
+}
+
+/* ============================================================
+   MOBILE — 720px breakpoint: stack grid, keep 2-col photos
+   ============================================================ */
+@media (max-width: 720px) {
+  .team::before {
+    margin-bottom: calc(var(--section-gap) * .6);
+  }
+
+  .team__grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-xl) 0;
+  }
+
+  .team__copy {
+    position: static;
+    max-width: none;
+    padding-right: 0;
+  }
+
+  .team__copy::after {
+    margin-top: var(--sp-lg);
+  }
+
+  .team__photos {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-sm);
+    align-items: start;
+  }
+
+  /* Reset vertical offset — no room for it on mobile */
+  .team__photos .team__figure:nth-child(1) {
+    margin-top: 0;
+    align-self: auto;
+  }
+
+  .team__figure img,
+  .team__photos .team__figure:nth-child(1) img {
+    height: clamp(16rem, 50vw, 22rem);
+  }
+}
+
+/* Very narrow: single-column photo strip */
+@media (max-width: 420px) {
+  .team__photos {
+    grid-template-columns: 1fr;
+  }
+
+  .team__figure img,
+  .team__photos .team__figure:nth-child(1) img {
+    height: clamp(18rem, 72vw, 26rem);
+  }
+}

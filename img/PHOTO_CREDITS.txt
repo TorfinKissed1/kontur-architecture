@@ -1,0 +1,100 @@
+КОНТУР ARCHITECTURE STUDIO - PHOTO COLLECTION CREDITS
+======================================================
+
+All images sourced from Pexels (https://www.pexels.com) under free-to-use license.
+
+
+HERO IMAGE
+----------
+File: hero.jpg
+Size: 164 KB
+Dimensions: 1600x2400px
+Description: Geometric facade with striking modern building design against clear sky
+Photographer: Adrien Olichon
+Source: https://www.pexels.com/photo/3137050/
+Source URL: https://images.pexels.com/photos/3137050/pexels-photo-3137050.jpeg
+
+
+PROJECT IMAGES
+--------------
+
+File: project-1.jpg
+Size: 432 KB
+Dimensions: 1600x2138px
+Description: Modern architectural interior with sleek curved staircase and minimalist design
+Photographer: Alexey K.
+Source: https://www.pexels.com/photo/30699851/
+Source URL: https://images.pexels.com/photos/30699851/pexels-photo-30699851.jpeg
+Category: Residential Interior
+
+File: project-2.jpg
+Size: 169 KB
+Dimensions: 1600x1067px
+Description: Sunlit geometric patterns - Louvre Abu Dhabi interior architecture detail
+Photographer: Kent Zhong
+Source: https://www.pexels.com/photo/9206647/
+Source URL: https://images.pexels.com/photos/9206647/pexels-photo-9206647.jpeg
+Category: Public Space / Museum
+
+File: project-3.jpg
+Size: 299 KB
+Dimensions: 1600x1067px
+Description: Modern building facade with glass and steel design showcasing urban architecture
+Photographer: Paul Lichtblau
+Source: https://www.pexels.com/photo/1816030/
+Source URL: https://images.pexels.com/photos/1816030/pexels-photo-1816030.jpeg
+Category: Building Facade
+
+File: project-4.jpg
+Size: 528 KB
+Dimensions: 1600x2400px
+Description: Modern architectural design in Vilnius, Lithuania with striking sleek lines
+Photographer: Kristupas Kemeža
+Source: https://www.pexels.com/photo/37345348/
+Source URL: https://images.pexels.com/photos/37345348/pexels-photo-37345348.jpeg
+Category: Contemporary Building
+
+
+DETAIL IMAGE
+------------
+File: detail.jpg
+Size: 407 KB
+Dimensions: 1600x1069px
+Description: Close-up view of white and gray concrete wall texture - architectural material detail
+Photographer: ready made
+Source: https://www.pexels.com/photo/3964653/
+Source URL: https://images.pexels.com/photos/3964653/pexels-photo-3964653.jpeg
+Category: Material/Texture
+
+
+PORTRAIT IMAGES
+---------------
+
+File: portrait-1.jpg
+Size: 126 KB
+Dimensions: 1600x1067px
+Description: Confident professional holding architectural plans and hard hat
+Photographer: Thirdman
+Source: https://www.pexels.com/photo/8469992/
+Source URL: https://images.pexels.com/photos/8469992/pexels-photo-8469992.jpeg
+
+File: portrait-2.jpg
+Size: 218 KB
+Dimensions: 1600x2400px
+Description: Architect working on miniature architectural model in modern design studio
+Photographer: Tima Miroshnichenko
+Source: https://www.pexels.com/photo/6615203/
+Source URL: https://images.pexels.com/photos/6615203/pexels-photo-6615203.jpeg
+
+
+COLLECTION SUMMARY
+------------------
+Total Files: 8 high-quality JPEGs
+Total Size: ~2.3 MB
+Quality: Premium architectural and interior photography
+License: Pexels Free License (CC0 - can be used for commercial purposes)
+Cohesion: Strong architectural focus with varied perspectives - modern buildings,
+          interior spaces, material details, and professional portraits
+
+All images feature high-contrast, strong composition suitable for architecture studio branding.
+Grayscale CSS filters can be applied to portrait images as needed.

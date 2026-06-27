@@ -1,0 +1,189 @@
+/* ============================================================
+   hero.css — «КОНТУР» hero block.
+   Asymmetric editorial grid: a short manifesto + one orange CTA
+   on the left (hairline-framed «drafting» column), a large
+   architecture photo bleeding to the right viewport edge.
+   SIGNATURE: a viewport-width single word «СВЕТ» (clip-wipe
+   reveal) stretched edge-to-edge, with a ruler tick-scale along
+   the bottom edge.
+   Sharp 0px radius, 1px graphite hairlines, no shadows.
+   Reveal hooks: toggles .is-revealed ONLY (contract lives in
+   base.css). No JS owned by this block.
+   ============================================================ */
+
+.hero {
+  position: relative;
+  background: var(--concrete);
+  /* clears the fixed header */
+  padding-top: clamp(7rem, 11vw, 9.5rem);
+  /* giant word / right-bleed photo can never scroll the page */
+  overflow: clip;
+}
+
+/* ---- asymmetric 12-col editorial grid ---- */
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  gap: clamp(1.75rem, 4.5vw, 4rem);
+  align-items: stretch;
+}
+
+/* ---- left: copy column («drafting board» panel) ---- */
+.hero__lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem) 0 clamp(1.75rem, 4vw, 3.25rem);
+  /* hairline schematic frame on the inner edge */
+  border-left: var(--bd-hair);
+  padding-left: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+/* tech kicker: tiny label with a leading tick */
+.hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .7em;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  color: var(--ink);
+}
+.hero__kicker::before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: var(--orange);
+  flex: 0 0 auto;
+}
+
+/* manifesto line — extreme scale contrast vs giant word below */
+.hero__manifest {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: var(--fs-h2);
+  letter-spacing: var(--track-tight);
+  line-height: var(--lh-head);
+  max-width: 13ch;
+  margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.hero__sub {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-snug);
+  color: var(--ink);
+  max-width: 36ch;
+  margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.hero__cta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+  flex-wrap: wrap;
+}
+/* tiny technical readout next to the CTA */
+.hero__techlabel {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: .68;
+  white-space: nowrap;
+}
+
+/* ---- right: full-height architecture photo, bleeds right ---- */
+.hero__media {
+  position: relative;
+  align-self: stretch;
+  height: clamp(420px, 52vw, 640px);
+  overflow: clip;
+  /* break out to the right viewport edge */
+  margin-right: calc(50% - 50vw);
+  /* schematic hairline framing */
+  border-left: var(--bd-hair);
+  border-bottom: var(--bd-hair);
+}
+.hero__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.05) saturate(1.04);
+}
+/* technical chip pinned on the photo (paper panel) */
+.hero__media .chip {
+  position: absolute;
+  left: clamp(.85rem, 2vw, 1.25rem);
+  bottom: clamp(.85rem, 2vw, 1.25rem);
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* ---- SIGNATURE: viewport-width word «СВЕТ», clip-wipe reveal ---- */
+.hero__word-wrap {
+  /* word may exceed container width — clip so it NEVER scrolls x */
+  overflow: clip;
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  border-top: var(--bd-hair);
+}
+.hero__word {
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: var(--fs-giant);          /* clamp(3rem, 16vw, 13rem) */
+  line-height: var(--lh-giant);
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: center;
+  /* optical bleed: pull tight to top hairline */
+  padding-top: clamp(.5rem, 1.5vw, 1.25rem);
+  color: var(--ink);
+}
+.hero__word .dot { color: var(--orange); }
+
+/* ruler tick-scale hugs the bottom edge of the hero */
+.hero__ruler { margin-top: 0; }
+
+/* ============================================================
+   MOBILE — reflow to a single column. Photo bleeds to BOTH
+   viewport edges. Matches/exceeds desktop specificity so the
+   grid stacks cleanly at 390px (no horizontal overflow).
+   ============================================================ */
+@media (max-width: 860px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 6vw, 2.25rem);
+  }
+
+  .hero__lead {
+    order: 1;
+    justify-content: flex-start;
+    /* drop the inner frame; keep clean left alignment */
+    border-left: 0;
+    padding-left: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .hero__media {
+    order: 2;
+    min-height: clamp(300px, 78vw, 460px);
+    /* full-bleed both sides */
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    border-left: 0;
+    border-top: var(--bd-hair);
+  }
+}
+
+@media (max-width: 420px) {
+  .hero__manifest { max-width: 100%; }
+  .hero__sub { max-width: 100%; }
+  .hero__cta { width: 100%; }
+  .hero__cta .btn { flex: 1 1 auto; }
+}

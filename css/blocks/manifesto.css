@@ -1,0 +1,148 @@
+/* ============================================================
+   manifesto.css — BEM block «manifesto» · «КОНТУР»
+   Dark ink band. Full-bleed via .u-bleed on the section.
+   Inner content re-wrapped to container width by .u-wrap.
+   Reveal: ONLY toggles .is-revealed (contract in base.css).
+   Sharp 0px, 1px hairlines, no shadow/gradient. AA contrast.
+   ============================================================ */
+
+/* ---- Section shell ---- */
+/* .manifesto.s-ink.u-bleed — bg:ink, vw-wide via base utilities */
+.manifesto {
+  position: relative;
+  padding-block: var(--section-gap);
+  /* hairline top edge separating from the concrete section above */
+  border-top: 1px solid var(--line-on-dark);
+}
+
+/* ============================================================
+   manifesto__inner — label + credo block
+   Asymmetric two-column: small label left, credo dominates right.
+   ============================================================ */
+.manifesto__inner {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: var(--col-gap);
+  align-items: start;
+  padding-bottom: var(--sp-xl);
+  border-bottom: 1px solid var(--line-on-dark);
+  margin-bottom: var(--sp-xl);
+}
+
+/* ---- Label ---- */
+.manifesto__label {
+  /* .label from base.css: font/weight/tracking/uppercase */
+  color: var(--on-dark);
+  opacity: .55;
+  padding-top: .35em;           /* optical align to credo first line */
+  padding-right: var(--col-gap);
+  border-right: 1px solid var(--line-on-dark);
+  white-space: nowrap;
+}
+
+/* ---- Credo headline ---- */
+.manifesto__credo {
+  font-family: var(--font-head);
+  font-size: var(--fs-display);   /* fluid: clamp(2.6rem,1.2rem+6vw,6rem) */
+  font-weight: 700;
+  line-height: var(--lh-display);
+  letter-spacing: var(--track-tight);
+  color: var(--on-dark);
+  text-wrap: balance;
+}
+/* .u-accent inside credo handled by base.css — orange «пространство» */
+
+/* ============================================================
+   manifesto__foot — three stat blocks with vertical hairlines
+   ============================================================ */
+.manifesto__foot {
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+}
+
+.manifesto__stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2xs);
+  padding-block: var(--sp-md);
+  padding-left: var(--sp-lg);
+  padding-right: var(--sp-lg);
+  border-right: 1px solid var(--line-on-dark);
+}
+.manifesto__stat:first-child { padding-left: 0; }
+.manifesto__stat:last-child  { border-right: 0; padding-right: 0; }
+
+/* ---- Stat numeral ---- */
+.manifesto__num {
+  font-family: var(--font-head);
+  font-size: clamp(2.8rem, 1.4rem + 5vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--track-tight);
+  color: var(--on-dark);
+}
+/* .u-accent inside num (the " лет") handled by base.css */
+
+/* ---- Stat caption ---- */
+.manifesto__cap {
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--on-dark);
+  opacity: .55;
+  line-height: 1.2;
+}
+
+/* ============================================================
+   Ruler
+   .ruler.ruler--dark is a base utility — position it at bottom.
+   ============================================================ */
+.manifesto > .ruler {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+/* ============================================================
+   MOBILE REFLOW — clean to 390px, no horizontal overflow
+   ============================================================ */
+
+/* ---- Tablet: stack label above credo ---- */
+@media (max-width: 768px) {
+  .manifesto__inner {
+    grid-template-columns: 1fr;
+    row-gap: var(--sp-md);
+  }
+
+  /* remove vertical hairline divider on mobile */
+  .manifesto__label {
+    padding-right: 0;
+    border-right: 0;
+    padding-top: 0;
+  }
+}
+
+/* ---- Narrow mobile: stats go vertical ---- */
+@media (max-width: 480px) {
+  .manifesto__foot {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* swap right-border hairlines for bottom-border hairlines */
+  .manifesto__stat {
+    padding-left: 0;
+    padding-right: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line-on-dark);
+    padding-block: var(--sp-md);
+  }
+  .manifesto__stat:last-child {
+    border-bottom: 0;
+  }
+}
