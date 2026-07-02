@@ -98,3 +98,26 @@ Cohesion: Strong architectural focus with varied perspectives - modern buildings
 
 All images feature high-contrast, strong composition suitable for architecture studio branding.
 Grayscale CSS filters can be applied to portrait images as needed.
+
+
+======================================================
+UPDATED IMAGES (audit revision, 2026-07)
+======================================================
+
+File: hero.jpg  (REPLACED — previous blown-out sky removed)
+Description: Modern residential architecture facade — dark wood, glass balconies,
+             structural contrast. Used as full-bleed hero background with ink overlay.
+Photographer: Expect Best
+Source: https://www.pexels.com/photo/323780/
+Source URL: https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg
+
+File: showroom.jpg  (NEW — replaces duplicate portrait-2 in Projects grid)
+Description: Interior showroom / exhibition space — wood-and-steel display shelving
+             labelled TEXTURE/LIGHTING/SPACING/PATTERN, lounge seating. Used for the
+             «Шоурум Макет» project card.
+Photographer: Rachel Claire
+Source: https://www.pexels.com/photo/2251247/
+Source URL: https://images.pexels.com/photos/2251247/pexels-photo-2251247.jpeg
+Category: Public Space / Showroom
+
+NOTE: portrait-2.jpg now appears ONCE (Dmitry Lebedev portrait in Studio).

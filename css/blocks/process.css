@@ -6,6 +6,54 @@
    Reveal hooks: .is-revealed only (set by reveal.js).
    ============================================================ */
 
+/* ============================================================
+   .strip — slim full-bleed photo band inserted before Process so
+   two text-heavy sections (Services + Process) don't sit back to
+   back. Flat ink overlay + one technical caption. Sharp, no radius.
+   ============================================================ */
+.strip {
+  position: relative;
+  isolation: isolate;
+  height: clamp(120px, 18vw, 220px);
+  overflow: clip;
+  background: var(--ink);
+  border-block: 1px solid var(--line-on-dark);
+  display: flex;
+  align-items: center;
+}
+.strip__media { position: absolute; inset: 0; z-index: 0; }
+.strip__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  filter: grayscale(.4) contrast(1.05) brightness(.9);
+}
+.strip__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  opacity: .55;
+}
+.strip__tag {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--pad-x);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--on-dark);
+  opacity: .9;
+}
+
 /* ---- Head ---- */
 .process__head {
   display: grid;

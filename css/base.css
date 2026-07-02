@@ -47,6 +47,15 @@ h1, h2, h3, h4 {
 }
 p { text-wrap: pretty; }
 
+/* Display voice — Unbounded — for the biggest constructivist heads.
+   Applied to section titles + signature word; smaller sub-heads and
+   all technical labels stay on Space Grotesk to keep the drafting feel. */
+.u-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
 /* ---- Layout primitives ---- */
 .container {
   width: 100%;

@@ -128,9 +128,12 @@
   object-position: top center;
 }
 
-/* First figure taller for asymmetric composition */
+/* First figure (Anna, portrait-1.jpg) — subject sits in the LEFT third of a
+   landscape frame; centre-crop in a tall box shows only the bare wall. Pin
+   the crop to her face so it stays in frame at every desktop aspect-ratio. */
 .team__photos .team__figure:nth-child(1) img {
   height: clamp(28rem, 54vw, 46rem);
+  object-position: 24% 18%;
 }
 
 /* ---- Caption + role beneath photo, inside hairline frame ---- */

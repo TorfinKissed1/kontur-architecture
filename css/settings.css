@@ -20,7 +20,10 @@
   --line-soft:   rgba(24, 24, 26, .12);
   --line-on-dark: rgba(237, 237, 234, .20); /* hairline on ink band */
 
-  /* ---- Type families ---- */
+  /* ---- Type families ----
+     Unbounded = big constructivist display voice (giant word, section
+     heads). Space Grotesk = technical sub-heads + labels. Manrope = body. */
+  --font-display: 'Unbounded', 'Space Grotesk', system-ui, sans-serif;
   --font-head:  'Space Grotesk', 'Arial Narrow', system-ui, sans-serif;
   --font-body:  'Manrope', system-ui, -apple-system, sans-serif;
   --font-label: 'Space Grotesk', 'Arial Narrow', system-ui, sans-serif;
@@ -59,12 +62,12 @@
   --sp-2xl: 5rem;
   --sp-3xl: 7.5rem;
 
-  /* big breathing room between sections */
-  --section-gap: clamp(4.5rem, 9vw, 7rem);
+  /* tighter, more structured rhythm between sections */
+  --section-gap: clamp(3.25rem, 6vw, 5rem);
 
   /* ---- Layout — WIDE editorial grid ---- */
-  --container: 1320px;
-  --pad-x: clamp(1.25rem, 5vw, 2.5rem);
+  --container: 1440px;
+  --pad-x: clamp(1.25rem, 5vw, 3rem);
   --col-gap: clamp(1.25rem, 2.6vw, 2.5rem);
   --measure: 60ch;
 

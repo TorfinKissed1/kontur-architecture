@@ -9,10 +9,10 @@
   <!-- Favicon: orange square mark -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2318181a'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23ff5a1f'/%3E%3C/svg%3E" />
 
-  <!-- Fonts: Space Grotesk (head/labels) + Manrope (body), cyrillic -->
+  <!-- Fonts: Unbounded (display heads) + Space Grotesk (labels) + Manrope (body), cyrillic -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Manrope:wght@400;500;700&display=swap&subset=cyrillic,latin" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Space+Grotesk:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic,latin" rel="stylesheet" />
 
   <!-- Styles -->
   <link rel="stylesheet" href="css/settings.css" />
@@ -77,34 +77,33 @@
 
   <main id="main">
 
-    <!-- ============ HERO ============ -->
-    <section class="hero s-concrete" aria-labelledby="hero-word">
-      <div class="container">
-        <div class="hero__grid">
-          <div class="hero__lead">
-            <span class="hero__kicker label" data-reveal>Архитектура · Интерьеры · Москва</span>
-            <h1 class="hero__manifest" data-reveal>Проектируем светом</h1>
-            <p class="hero__sub" data-reveal>
-              Жилые и общественные пространства, в которых форму задаёт свет,
-              а материал говорит честно.
-            </p>
-            <div class="hero__cta" data-reveal>
-              <a class="btn btn--accent" href="#projects">Смотреть проекты</a>
-              <span class="hero__techlabel">12 лет · 48 объектов</span>
-            </div>
-          </div>
+    <!-- ============ HERO — full-bleed photo, overlay, big type ============ -->
+    <section class="hero" aria-labelledby="hero-word">
+      <!-- full-bleed architecture photo background + flat ink overlay -->
+      <div class="hero__bg" aria-hidden="true">
+        <img src="img/hero.jpg" alt=""
+             width="1600" height="2000" loading="eager" decoding="async" />
+      </div>
 
-          <figure class="hero__media" data-reveal>
-            <img src="img/hero.jpg" alt="Геометрический фасад современного здания на фоне ясного неба"
-                 width="1600" height="2400" loading="eager" decoding="async" />
-            <span class="chip">МОСКВА · 2024</span>
-          </figure>
+      <div class="container hero__inner">
+        <div class="hero__lead">
+          <span class="hero__kicker label">Архитектура · Интерьеры · Москва</span>
+          <h1 class="hero__manifest u-display">Проектируем светом</h1>
+          <p class="hero__sub">
+            Жилые и общественные пространства, в которых форму задаёт свет,
+            а материал говорит честно.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--accent" href="#projects">Смотреть проекты</a>
+            <a class="btn hero__btn-ghost" href="#contact">Обсудить проект</a>
+          </div>
+          <span class="hero__techlabel">12 лет · 48 объектов · 9 городов</span>
         </div>
       </div>
 
       <!-- SIGNATURE viewport-width word, clip-wipe -->
       <div class="hero__word-wrap">
-        <span class="hero__word" id="hero-word" data-reveal-head>СВЕТ<span class="dot">.</span></span>
+        <span class="hero__word u-display" id="hero-word" data-reveal-head>СВЕТ<span class="dot">.</span></span>
       </div>
 
       <div class="hero__ruler ruler" aria-hidden="true"></div>
@@ -114,7 +113,7 @@
     <section class="section s-concrete" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <div class="projects__head">
-          <h2 class="projects__title" id="projects-title" data-reveal-head>Проекты</h2>
+          <h2 class="projects__title u-display" id="projects-title" data-reveal-head>Проекты</h2>
           <span class="projects__count" data-reveal>Избранное — 2021–2024</span>
         </div>
 
@@ -206,8 +205,8 @@
           </article>
 
           <article class="project" data-reveal data-scale>
-            <a class="project__media" href="#contact" aria-label="Проект: Студия «Контур»">
-              <img src="img/portrait-2.jpg" alt="Архитектор работает над макетом в дизайн-студии"
+            <a class="project__media" href="#contact" aria-label="Проект: Шоурум «Макет»">
+              <img src="img/showroom.jpg" alt="Интерьер шоурума с деревянными стеллажами и мягкой зоной"
                    width="1600" height="2400" loading="lazy" decoding="async" />
             </a>
             <div class="project__caption">
@@ -231,7 +230,7 @@
       <div class="u-wrap">
         <div class="manifesto__inner">
           <span class="manifesto__label label" data-reveal>Манифест</span>
-          <p class="manifesto__credo" id="manifesto-credo" data-reveal-head>
+          <p class="manifesto__credo u-display" id="manifesto-credo" data-reveal-head>
             Мы не строим стены.<br />Мы формируем <span class="u-accent">пространство</span>.
           </p>
         </div>
@@ -258,7 +257,7 @@
     <section class="section s-white" id="services" aria-labelledby="services-title">
       <div class="container">
         <div class="services__head">
-          <h2 class="services__title" id="services-title" data-reveal-head>Услуги</h2>
+          <h2 class="services__title u-display" id="services-title" data-reveal-head>Услуги</h2>
           <p class="services__note" data-reveal>
             Полный цикл — от первого эскиза до завершённого надзора на площадке.
           </p>
@@ -303,11 +302,20 @@
       </div>
     </section>
 
+    <!-- thin full-bleed photo strip — breaks the two text blocks apart -->
+    <div class="strip u-bleed" aria-hidden="true">
+      <div class="strip__media">
+        <img src="img/project-3.jpg" alt="" width="1600" height="1067"
+             loading="lazy" decoding="async" />
+      </div>
+      <span class="strip__tag">ОТ ЭСКИЗА ДО КЛЮЧЕЙ · ЕДИНЫЙ КОНТУР</span>
+    </div>
+
     <!-- ============ PROCESS (timeline) ============ -->
     <section class="section s-concrete2" id="process" aria-labelledby="process-title">
       <div class="container">
         <div class="process__head">
-          <h2 class="process__title" id="process-title" data-reveal-head>Процесс</h2>
+          <h2 class="process__title u-display" id="process-title" data-reveal-head>Процесс</h2>
           <p class="process__sub" data-reveal>
             Пять этапов, один контур ответственности — от идеи до ключей.
           </p>
@@ -351,7 +359,7 @@
       </div>
       <div class="interlude__inner">
         <span class="interlude__label label" data-reveal>Материал · Свет</span>
-        <p class="interlude__line" data-reveal-head>
+        <p class="interlude__line u-display" data-reveal-head>
           Бетон, дерево и <span class="u-accent">свет</span> —<br />честный язык формы.
         </p>
       </div>

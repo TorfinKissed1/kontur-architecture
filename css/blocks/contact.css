@@ -223,8 +223,31 @@
 .contact__map {
   position: relative;
   min-height: 520px;
-  background: var(--concrete-2);
+  /* fallback while the Yandex iframe loads / if it is blocked: a soft
+     grid "drafting" pattern + label instead of an empty rectangle */
+  background:
+    repeating-linear-gradient(to right, var(--line-soft) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(to bottom, var(--line-soft) 0 1px, transparent 1px 40px),
+    var(--concrete-2);
   overflow: hidden;
+}
+/* "МОСКВА" watermark centred behind the iframe */
+.contact__map::after {
+  content: "МОСКВА · 55.68 N";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: .32;
+  pointer-events: none;
 }
 
 /* grayscale-tinted iframe, edge-to-edge inside panel */
