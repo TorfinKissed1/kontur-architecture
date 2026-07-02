@@ -121,3 +121,5 @@ Source URL: https://images.pexels.com/photos/2251247/pexels-photo-2251247.jpeg
 Category: Public Space / Showroom
 
 NOTE: portrait-2.jpg now appears ONCE (Dmitry Lebedev portrait in Studio).
+
+texture-band.jpg — generated art (Stitch)

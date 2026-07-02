@@ -32,14 +32,23 @@
   object-position: center 40%;
   filter: grayscale(.3) contrast(1.08) brightness(.92);
 }
-/* FLAT solid ink veil (never a gradient) — keeps big type AA-legible.
-   A second soft left-weighted band deepens the copy side only. */
+/* FLAT solid ink veil — keeps big type AA-legible. */
 .hero__bg::after {
   content: "";
   position: absolute;
   inset: 0;
   background: var(--ink);
-  opacity: .58;
+  opacity: .42;
+}
+/* darkening gradient weighted to the bottom-left, where the copy sits */
+.hero__bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(24,24,26,.82) 0%, rgba(24,24,26,.28) 42%, rgba(24,24,26,0) 72%),
+    linear-gradient(to right, rgba(24,24,26,.55) 0%, rgba(24,24,26,0) 55%);
+  z-index: 1;
 }
 
 /* ---- content shell: clears header, gives the type room ---- */
@@ -48,16 +57,17 @@
   z-index: 1;
   display: flex;
   align-items: flex-end;
-  min-height: clamp(560px, 82vh, 820px);
+  min-height: 100vh;            /* fallback for browsers without svh */
+  min-height: 100svh;
   padding-top: clamp(7rem, 11vw, 9.5rem);
-  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
 }
 
 .hero__lead {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  max-width: 34ch;
+  max-width: min(40ch, 100%);
 }
 
 /* tech kicker: tiny label with a leading orange tick */
@@ -77,14 +87,16 @@
   flex: 0 0 auto;
 }
 
-/* manifesto line — big display over the photo */
+/* manifesto line — GIANT display over the photo */
 .hero__manifest {
-  font-size: var(--fs-h1);
-  line-height: var(--lh-head);
-  letter-spacing: -.02em;
+  font-family: var(--font-head);        /* Space Grotesk per directive */
+  font-weight: 700;
+  font-size: clamp(3.5rem, 9vw, 8.5rem);
+  line-height: .95;
+  letter-spacing: -.03em;
   color: var(--white);
-  max-width: 14ch;
-  margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
+  max-width: 12ch;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
 }
 
 .hero__sub {
@@ -125,6 +137,38 @@
   opacity: .66;
 }
 
+/* ---- constructivist tech detail: crosshair grid + vertical program ---- */
+.hero__tech {
+  position: absolute;
+  right: clamp(1.25rem, 3vw, 3rem);
+  bottom: clamp(3rem, 6vw, 5rem);
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(.85rem, 1.6vw, 1.4rem);
+  color: var(--on-dark);
+  pointer-events: none;
+}
+.hero__grid {
+  width: clamp(64px, 7vw, 108px);
+  height: clamp(64px, 7vw, 108px);
+  color: var(--on-dark);
+  opacity: .8;
+  flex: 0 0 auto;
+}
+.hero__prog {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--on-dark);
+  opacity: .72;
+  white-space: nowrap;
+}
+
 /* ---- SIGNATURE: viewport-width word «СВЕТ», clip-wipe reveal ----
    Sits on the concrete base band beneath the photo. */
 .hero__word-wrap {
@@ -155,11 +199,17 @@
    full-bleed; overlay a touch deeper for legibility at 390px.
    ============================================================ */
 @media (max-width: 860px) {
-  .hero__bg::after { opacity: .64; }
-  .hero__inner {
-    min-height: clamp(500px, 88vh, 680px);
-  }
+  .hero__bg::after { opacity: .5; }
   .hero__lead { max-width: 100%; }
+  /* simplify tech detail: drop the grid, keep the vertical program label */
+  .hero__grid { display: none; }
+  .hero__tech { bottom: clamp(2rem, 6vw, 3rem); right: clamp(1rem, 3vw, 1.5rem); }
+}
+
+@media (max-width: 480px) {
+  .hero__manifest { font-size: clamp(3.1rem, 15vw, 4.6rem); }
+  /* hide tech detail entirely on phones to avoid crowding the copy */
+  .hero__tech { display: none; }
 }
 
 @media (max-width: 420px) {
